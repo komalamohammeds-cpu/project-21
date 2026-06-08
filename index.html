@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkbook Request System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Checkbook Request Automation System</h1>
+
+    <form id="requestForm">
+        <div class="form-group">
+            <label>Branch Name</label>
+            <input type="text" id="branchName" required>
+        </div>
+
+        <div class="form-group">
+            <label>Checkbook Type</label>
+            <select id="checkbookType" required>
+                <option value="">Select Type</option>
+                <option>Savings</option>
+                <option>Current</option>
+                <option>Corporate</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Quantity</label>
+            <input type="number" id="quantity" min="1" required>
+        </div>
+
+        <button type="submit">Submit Request</button>
+    </form>
+
+    <h2>Request Tracking</h2>
+
+    <div class="workflow">
+        <div class="step active" id="step1">Branch Request</div>
+        <div class="step" id="step2">Manager Approval</div>
+        <div class="step" id="step3">Checkbook Unit Validation</div>
+        <div class="step" id="step4">Printing</div>
+        <div class="step" id="step5">Quality Control</div>
+        <div class="step" id="step6">Distribution</div>
+        <div class="step" id="step7">Branch Receipt</div>
+        <div class="step" id="step8">Request Closed</div>
+    </div>
+
+    <button id="nextBtn">Move to Next Stage</button>
+
+    <h2>Submitted Requests</h2>
+
+    <table id="requestTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Branch</th>
+                <th>Type</th>
+                <th>Quantity</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
